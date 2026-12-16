@@ -1,0 +1,35 @@
+{
+  "name": "nightwatch-submission",
+  "version": "1.0.0",
+  "description": "NIGHTWATCH: Autonomous Overnight Software Reliability Engineering System",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "build": "tsc"
+  },
+  "keywords": [
+    "omega",
+    "tirion",
+    "autonomous",
+    "ai",
+    "sonarqube",
+    "reliability"
+  ],
+  "author": "Principal SRE Engineer",
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.0.0",
+    "@future-agi/omega-sdk": "^1.0.0",
+    "@future-agi/omega-memory": "^1.0.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  }
+}
