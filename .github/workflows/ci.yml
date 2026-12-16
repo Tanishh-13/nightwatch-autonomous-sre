@@ -1,10 +1,13 @@
-name: NIGHTWATCH CI
+﻿name: NIGHTWATCH CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main]
   pull_request:
-    branches: [ main, master ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -13,12 +16,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -26,15 +31,10 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Run unit and integration tests
-        run: node ./node_modules/vitest/vitest.mjs run
+      - name: Run tests
+        run: npm test
 
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@vmaster
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        with:
-          args: >
-            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
-            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
